@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heat-bgrl"
+dynamic = ["version"]
+description = "Heat: Pedal to the Metal as a bgrl game module, 2-6 players"
+requires-python = ">=3.12"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+# The same bgrl range is REQUIRES_BGRL in heat/__init__.py, which bgrl checks
+# when it loads the game.
+dependencies = ["boardgame-rl[core]>=0.4,<0.5", "numpy>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.dynamic]
+version = {attr = "heat.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["heat*"]
+
+[tool.setuptools.package-data]
+heat = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]      # for tests/helpers.py
+addopts = "--import-mode=importlib -m 'not slow'"
+markers = [
+    "slow: longer than ~10 s",
+]

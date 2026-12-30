@@ -1,0 +1,3 @@
+# Check files out exactly as committed; the tests compare some byte by byte
+* -text
+*.safetensors binary

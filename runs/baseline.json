@@ -1,0 +1,54 @@
+{
+  "_doc": "The baseline: one run of 40 cycles from zero, about 7 and a half hours on an RTX 5070 Ti. Every kind of race comes in once the network can use it: one lap of the USA board with 3 cars (cycles 0 to 9), full races on the four base boards with 2 to 4 cars (from 10), 5 and 6 cars (from 20), random layouts and the expansion boards (from 25), water, tunnels and gravel (from 31). The learning rate falls over the last cycles. Start it with --cycles 40.",
+  "game": "heat.game:GAME",
+  "run": "heat_baseline",
+  "set": {
+    "selfplay.specs": [
+      {"family": "s1", "gen": "s1", "weight_schedule": {"clock": "cycle", "at": [9, 10], "value": [1.0, 0.0]}},
+      {"family": "2p", "gen": "full", "weight_schedule": {"clock": "cycle", "at": [9, 10], "value": [0.0, 1.0]}, "params": {"num_players": 2}},
+      {"family": "3p", "gen": "full", "weight_schedule": {"clock": "cycle", "at": [9, 10], "value": [0.0, 1.0]}, "params": {"num_players": 3}},
+      {"family": "4p", "gen": "full", "weight_schedule": {"clock": "cycle", "at": [9, 10], "value": [0.0, 1.0]}, "params": {"num_players": 4}},
+      {"family": "5p", "gen": "full", "weight_schedule": {"clock": "cycle", "at": [19, 20, 23], "value": [0.0, 0.25, 1.0]}, "params": {"num_players": 5}},
+      {"family": "6p", "gen": "full", "weight_schedule": {"clock": "cycle", "at": [19, 20, 23], "value": [0.0, 0.25, 1.0]}, "params": {"num_players": 6}},
+      {"family": "aug", "gen": "aug", "weight_schedule": {"clock": "cycle", "at": [24, 28, 30, 33], "value": [0.0, 11.0, 11.0, 5.5]},
+       "params": {"features": {"none": 1.0}}},
+      {"family": "aug_f", "gen": "aug", "weight_schedule": {"clock": "cycle", "at": [30, 33], "value": [0.0, 5.5]},
+       "params": {"features": {"one": 0.75, "mixed": 0.25}}}
+    ],
+    "selfplay.seating": [
+      {"name": "mirror", "weight": 0.70},
+      {"name": "vs_pacer", "weight_schedule": {"clock": "cycle", "at": [9, 10], "value": [0.0, 0.15]}, "learner_slots": 1, "others": [{"agent": "bot:pacer"}]},
+      {"name": "vs_past", "weight_schedule": {"clock": "cycle", "at": [9, 10], "value": [0.0, 0.15]}, "learner_slots": 1,
+       "others": [{"pool": {"select": "spread", "n": 4}}]}
+    ],
+    "selfplay.actors": 8,
+    "selfplay.k": 256,
+    "selfplay.max_games": 2200,
+    "selfplay.target_rows": 10000000,
+    "selfplay.server.cache_policy": "threshold",
+    "selfplay.server.memory_fraction": 0.75,
+    "learner.operator": "neurd",
+    "learner.neurd_beta": 4.0,
+    "learner.batch_size": 128,
+    "learner.steps_per_epoch": 2000,
+    "learner.optimizer": "adamw",
+    "learner.weight_decay": 0.05,
+    "learner.targets": "gae",
+    "learner.ratio_tol": 0.5,
+    "learner.lr": {"clock": "cycle", "at": [32, 38], "value": [0.0001, 3e-05]},
+    "learner.time_unit": "turn",
+    "learner.lam": {"win": 0.9, "place": 0.9},
+    "learner.stream_weights": {"win": 1.0, "place": 0.05},
+    "learner.cap_unit": "seat",
+    "learner.cap": 96,
+    "learner.refs": [
+      {"kind": "ema", "name": "magnet", "alpha": 0.2, "lag": {"unit": "epochs", "value": 6}}
+    ],
+    "eval.anchors": ["bot:random", "bot:steady", "bot:pacer"],
+    "eval.families": ["usa", "italy", "gb", "france", "base2", "base6"],
+    "eval.games_per_cell": 16,
+    "eval.device": "cuda",
+    "eval.actors": 8,
+    "eval.k": 64
+  }
+}

@@ -1,0 +1,14 @@
+# Working papers, scans and experiments: not part of the project
+internal/
+runs/*/
+# Races and matches with the published network
+networks/*
+!networks/heat_baseline/
+# Notes and state of coding agents
+CLAUDE.md
+.claude/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+build/
+dist/

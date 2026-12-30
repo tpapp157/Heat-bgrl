@@ -1,0 +1,26 @@
+{
+  "_doc": "One tiny training cycle on the CPU: checks that self-play, training and the mini-eval run end to end. Not for results.",
+  "game": "heat.game:GAME",
+  "run": "smoke",
+  "set": {
+    "selfplay.specs": [{"family": "s1", "gen": "s1", "weight": 1.0}],
+    "selfplay.seating": [{"name": "mirror", "weight": 1.0}],
+    "selfplay.server.device": "cpu",
+    "selfplay.server.threads": 2,
+    "selfplay.actors": 2,
+    "selfplay.k": 8,
+    "selfplay.min_games": 64,
+    "selfplay.max_games": 64,
+    "train.device": "cpu",
+    "train.threads": 2,
+    "model.dim": 32,
+    "model.blocks": 1,
+    "model.heads": 2,
+    "learner.batch_size": 16,
+    "learner.steps_per_epoch": 30,
+    "learner.stream_weights": {"win": 1.0, "place": 0.3},
+    "eval.anchors": ["bot:random", "bot:steady"],
+    "eval.games_per_cell": 6,
+    "eval.families": ["s1"]
+  }
+}

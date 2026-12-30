@@ -1,0 +1,560 @@
+{
+ "builder": "bgrl.nn.trunk:build_reference_model",
+ "builder_config": {
+  "aux": [],
+  "blocks": 3,
+  "builder": "bgrl.nn.trunk:build_reference_model",
+  "dim": 128,
+  "grid_geometry": {},
+  "grid_kernel": {
+   "window": [
+    1,
+    3
+   ]
+  },
+  "head_layers": 2,
+  "heads": 4,
+  "hlgauss": {},
+  "kernel": 3,
+  "max_seats": 6,
+  "priv_blocks": 1,
+  "self_attention": true,
+  "self_attn_max": 256,
+  "sum_pool": true,
+  "value_family": {
+   "win": "seat_vector"
+  }
+ },
+ "builders_version": "3",
+ "clocks": {
+  "cycle": 32,
+  "epoch": 33,
+  "step": 66000
+ },
+ "config": {
+  "config_version": 1,
+  "dash": {
+   "enabled": false,
+   "every": 1,
+   "jobs": [
+    "probe"
+   ],
+   "threads": 4
+  },
+  "eval": {
+   "actors": 8,
+   "anchors": [
+    "bot:random",
+    "bot:steady",
+    "bot:pacer"
+   ],
+   "device": "cuda",
+   "enabled": true,
+   "families": [
+    "usa",
+    "italy",
+    "gb",
+    "france",
+    "base2",
+    "base6"
+   ],
+   "games_per_cell": 16,
+   "include_prev": true,
+   "include_seating": true,
+   "k": 64,
+   "n_boot": 100,
+   "opening_plies": 0
+  },
+  "game": {},
+  "gpumon": {
+   "enabled": true,
+   "interval_s": 30.0,
+   "timeout_s": 20.0
+  },
+  "learner": {
+   "adv_epoch_mode": "none",
+   "adv_norm": "none",
+   "alarms": {},
+   "aux": [],
+   "balance": {
+    "by_seat": false,
+    "min_rows": 8,
+    "mode": "off",
+    "n0": 1.0,
+    "tau": 0.5,
+    "value_rows": "uniform",
+    "weight_cap": null
+   },
+   "batch_size": 128,
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "c_bar": 1.0,
+   "c_ce": 0.0,
+   "c_ent": 1.0,
+   "cap": 96,
+   "cap_unit": "seat",
+   "cross_segment": false,
+   "entropy_floor": {},
+   "epochs_per_cycle": 1,
+   "eps": 1e-08,
+   "family_weight": {},
+   "forward_batch": 2048,
+   "gamma": 1.0,
+   "grad_clip": null,
+   "huber_delta": 1.0,
+   "k_shape": 0.0,
+   "kl_stop": {
+    "kl_target": 0.1,
+    "lr_factor": 0.5,
+    "mode": "off"
+   },
+   "lam": {
+    "place": 0.9,
+    "win": 0.9
+   },
+   "lr": {
+    "at": [
+     32.0,
+     38.0
+    ],
+    "clock": "cycle",
+    "value": [
+     0.0001,
+     3e-05
+    ]
+   },
+   "max_window_shards": 1,
+   "min_pool_ratio": 4.0,
+   "need_rows": null,
+   "neurd_beta": 4.0,
+   "neurd_clip": 100.0,
+   "neurd_refs": "loss",
+   "operator": "neurd",
+   "optimizer": "adamw",
+   "other_cap": 16,
+   "other_row_weight": 1.0,
+   "pg_rho_bar": 1.0,
+   "phase_cap": {},
+   "phase_weight": {},
+   "ppo_clip": 0.2,
+   "probe_every": 100,
+   "probe_rows": 1024,
+   "prox": {
+    "coef": 0.0,
+    "kl_target": 0.02,
+    "mode": "off"
+   },
+   "ratio_tol": 0.5,
+   "refs": [
+    {
+     "alpha": 0.2,
+     "kind": "ema",
+     "lag": {
+      "unit": "epochs",
+      "value": 6
+     },
+     "name": "magnet"
+    }
+   ],
+   "rho_bar": 1.0,
+   "row_margin": 1.2,
+   "seed": 0,
+   "shortfall_widen_window": false,
+   "steps_per_epoch": 2000,
+   "stream_weights": {
+    "place": 0.05,
+    "win": 1.0
+   },
+   "targets": "gae",
+   "targets_from": "logged",
+   "tempered": "correct",
+   "time_unit": "turn",
+   "unsampled_value_rows": false,
+   "value_coef": {},
+   "value_loss": {},
+   "value_rows_per_seat_game": 12,
+   "value_window": null,
+   "weight_decay": 0.05,
+   "window": {
+    "size": 0,
+    "unit": "all"
+   },
+   "window_shards": 1
+  },
+  "model": {
+   "aux": [],
+   "blocks": 3,
+   "builder": "bgrl.nn.trunk:build_reference_model",
+   "dim": 128,
+   "grid_geometry": {},
+   "grid_kernel": {
+    "window": [
+     1,
+     3
+    ]
+   },
+   "head_layers": 2,
+   "heads": 4,
+   "hlgauss": {},
+   "kernel": 3,
+   "max_seats": 0,
+   "priv_blocks": 1,
+   "self_attention": true,
+   "self_attn_max": 256,
+   "sum_pool": true,
+   "value_family": {
+    "win": "seat_vector"
+   }
+  },
+  "report": {
+   "alarms": {}
+  },
+  "retention": {
+   "keep_shards": 4
+  },
+  "selfplay": {
+   "actors": 8,
+   "bot_actors": {},
+   "bot_inline_budget_ms": 50.0,
+   "cold_start": true,
+   "count_truncated": false,
+   "k": 256,
+   "max_abandoned": 0,
+   "max_games": 2200,
+   "min_games": null,
+   "perf_interval_s": 5.0,
+   "play": {
+    "bootstrap": "value",
+    "bootstrap_blend": null,
+    "greedy": false,
+    "log_others": "none",
+    "max_decisions": 100000,
+    "random_opening_plies": 0,
+    "symmetry": false,
+    "temperature": 1.0,
+    "turn_cap": null
+   },
+   "progress_s": 10.0,
+   "ready_timeout_s": 300.0,
+   "seating": [
+    {
+     "families": null,
+     "fill": "independent",
+     "learner_slots": "all",
+     "name": "mirror",
+     "num_players": null,
+     "others": [],
+     "paired": false,
+     "weight": 0.7,
+     "weight_schedule": null
+    },
+    {
+     "families": null,
+     "fill": "independent",
+     "learner_slots": 1,
+     "name": "vs_pacer",
+     "num_players": null,
+     "others": [
+      {
+       "agent": "bot:pacer",
+       "pool": null,
+       "w": 1.0
+      }
+     ],
+     "paired": false,
+     "weight": 1.0,
+     "weight_schedule": {
+      "at": [
+       9.0,
+       10.0
+      ],
+      "clock": "cycle",
+      "value": [
+       0.0,
+       0.15
+      ]
+     }
+    },
+    {
+     "families": null,
+     "fill": "independent",
+     "learner_slots": 1,
+     "name": "vs_past",
+     "num_players": null,
+     "others": [
+      {
+       "agent": null,
+       "pool": {
+        "n": 4,
+        "select": "spread"
+       },
+       "w": 1.0
+      }
+     ],
+     "paired": false,
+     "weight": 1.0,
+     "weight_schedule": {
+      "at": [
+       9.0,
+       10.0
+      ],
+      "clock": "cycle",
+      "value": [
+       0.0,
+       0.15
+      ]
+     }
+    }
+   ],
+   "server": {
+    "bake": true,
+    "cache_policy": "threshold",
+    "device": "cuda",
+    "drain_s": 2.0,
+    "flush_ms": 3.0,
+    "gc_every": 50,
+    "max_batch": 512,
+    "max_resident_models": 8,
+    "memory_fraction": 0.75,
+    "stats_every_s": 30.0,
+    "threads": 4
+   },
+   "server_entry": "bgrl.nn.server:serve_entry",
+   "server_extra": {},
+   "slow_K": 4,
+   "specs": [
+    {
+     "family": "s1",
+     "gen": "s1",
+     "param_schedules": {},
+     "params": {},
+     "weight": 1.0,
+     "weight_schedule": {
+      "at": [
+       9.0,
+       10.0
+      ],
+      "clock": "cycle",
+      "value": [
+       1.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "family": "2p",
+     "gen": "full",
+     "param_schedules": {},
+     "params": {
+      "num_players": 2
+     },
+     "weight": 1.0,
+     "weight_schedule": {
+      "at": [
+       9.0,
+       10.0
+      ],
+      "clock": "cycle",
+      "value": [
+       0.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "family": "3p",
+     "gen": "full",
+     "param_schedules": {},
+     "params": {
+      "num_players": 3
+     },
+     "weight": 1.0,
+     "weight_schedule": {
+      "at": [
+       9.0,
+       10.0
+      ],
+      "clock": "cycle",
+      "value": [
+       0.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "family": "4p",
+     "gen": "full",
+     "param_schedules": {},
+     "params": {
+      "num_players": 4
+     },
+     "weight": 1.0,
+     "weight_schedule": {
+      "at": [
+       9.0,
+       10.0
+      ],
+      "clock": "cycle",
+      "value": [
+       0.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "family": "5p",
+     "gen": "full",
+     "param_schedules": {},
+     "params": {
+      "num_players": 5
+     },
+     "weight": 1.0,
+     "weight_schedule": {
+      "at": [
+       19.0,
+       20.0,
+       23.0
+      ],
+      "clock": "cycle",
+      "value": [
+       0.0,
+       0.25,
+       1.0
+      ]
+     }
+    },
+    {
+     "family": "6p",
+     "gen": "full",
+     "param_schedules": {},
+     "params": {
+      "num_players": 6
+     },
+     "weight": 1.0,
+     "weight_schedule": {
+      "at": [
+       19.0,
+       20.0,
+       23.0
+      ],
+      "clock": "cycle",
+      "value": [
+       0.0,
+       0.25,
+       1.0
+      ]
+     }
+    },
+    {
+     "family": "aug",
+     "gen": "aug",
+     "param_schedules": {},
+     "params": {
+      "features": {
+       "none": 1.0
+      }
+     },
+     "weight": 1.0,
+     "weight_schedule": {
+      "at": [
+       24.0,
+       28.0,
+       30.0,
+       33.0
+      ],
+      "clock": "cycle",
+      "value": [
+       0.0,
+       11.0,
+       11.0,
+       5.5
+      ]
+     }
+    },
+    {
+     "family": "aug_f",
+     "gen": "aug",
+     "param_schedules": {},
+     "params": {
+      "features": {
+       "mixed": 0.25,
+       "one": 0.75
+      }
+     },
+     "weight": 1.0,
+     "weight_schedule": {
+      "at": [
+       30.0,
+       33.0
+      ],
+      "clock": "cycle",
+      "value": [
+       0.0,
+       5.5
+      ]
+     }
+    }
+   ],
+   "target_inflight": 512,
+   "target_rows": 10000000,
+   "tolerate_actor_loss": false,
+   "wall_minutes": null
+  },
+  "train": {
+   "cache_policy": "threshold",
+   "device": "cuda",
+   "memory_fraction": 0.5,
+   "threads": 4
+  }
+ },
+ "config_segment": 0,
+ "created": "2026-12-30T14:53:25-0500",
+ "framework_version": "0.4.0",
+ "game": "heat.game:GAME",
+ "heads": [
+  "choose"
+ ],
+ "metrics": {
+  "epoch": 33,
+  "minutes": 3.723949999999604,
+  "parts_median": {
+   "L_pol": 0.18047025054693222,
+   "L_ref": 0.03371977619826794,
+   "L_ref:magnet": 0.03371977619826794,
+   "L_v:place": 0.03389608860015869,
+   "L_v:win": 0.2173914760351181,
+   "kl:magnet": 0.16859887540340424,
+   "loss": 0.47222864627838135,
+   "n_all_illegal": 0.0,
+   "neurd_clip_frac": 0.0,
+   "neurd_gate_frac": 0.02128530852496624
+  },
+  "round": 32,
+  "shards": [
+   "shard_000032.bgrl.gz"
+  ],
+  "step": 66000,
+  "steps": 2000,
+  "stopped": [
+   "steps"
+  ]
+ },
+ "model_version": null,
+ "parent": null,
+ "refs": [],
+ "run_id": "heat_baseline",
+ "schema_hash": "04e15a1705f560270e1f560f1ad0f4cfd47b4ad745850d41f6b00b41e7265e5e",
+ "step": 66000,
+ "streams": [
+  "win",
+  "place"
+ ],
+ "value_family": {
+  "place": "real_scalar",
+  "win": "seat_vector"
+ },
+ "weights_format": "safetensors",
+ "weights_hash": "67a15d132fbf0e772df42fd911111063bde813284bed67477cc07e0728a4e46b"
+}
